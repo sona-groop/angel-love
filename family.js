@@ -101,18 +101,19 @@ function up(k, gains) { for (var n in gains) k.needs[n] = clamp(k.needs[n] + gai
 function badge(st, m, id) { if (st.badges.indexOf(id) >= 0) return; st.badges.push(id); st.coins += 150; m.badge = true; w(m, "New badge: " + BADGES[id][0] + "! " + BADGES[id][1] + ". You get 150 coins."); }
 // Something was done. It counts for the goals, the quest, the badges and the milestones.
 function did(st, m, ev, k) {
-  var S = st.stats, t = st.today, g, q, step;
+  var S = st.stats, t = st.today, g, q, step, moved;
   S[ev] = (S[ev] || 0) + 1;
   if (k) k.prac[ev] = (k.prac[ev] || 0) + 1;
   if (t) {
     t.goals.forEach(function (x) { g = GOALS[x.i]; if (g[0] === ev && x.n < g[1]) { x.n++; if (x.n === g[1]) { st.coins += 100; vo(st, m, "goal"); w(m, "Goal done: " + g[2] + ". You get 100 coins."); } } });
     if (!t.all && t.goals.every(function (x) { return x.n >= GOALS[x.i][1]; })) { t.all = true; st.coins += 500; vo(st, m, "goals"); w(m, "You get 500 coins more."); badge(st, m, "goals"); }
-    q = QUESTS[t.quest]; step = q[3][t.step];
-    if (step && step[0] === ev) {
-      t.step++; w(m, "Quest, " + q[0] + ": " + step[2]);
+    // Things that were done earlier today count too, when the quest comes to them.
+    q = QUESTS[t.quest]; t.did = t.did || {}; t.did[ev] = (t.did[ev] || 0) + 1; moved = false;
+    while ((step = q[3][t.step]) && t.did[step[0]] > 0) {
+      t.did[step[0]]--; t.step++; moved = true; w(m, "Quest, " + q[0] + ": " + step[2]);
       if (t.step === q[3].length) { st.coins += 400; S.quests = (S.quests || 0) + 1; vo(st, m, "qe" + (t.quest + 1)); w(m, "Quest finished! You get 400 coins."); badge(st, m, "quest"); if (S.quests >= 10) badge(st, m, "quest10"); }
-      else w(m, "Next: " + q[3][t.step][1]);
     }
+    if (moved && step) w(m, "Next: " + step[1]);
   }
   if (S.feed >= 50) badge(st, m, "feed50"); if (S.change >= 50) badge(st, m, "change50"); if (S.bath >= 20) badge(st, m, "bath20"); if (S.cuddle >= 100) badge(st, m, "cuddle100"); if (S.book >= 10) badge(st, m, "book10"); if (S.song >= 25) badge(st, m, "song25"); if (S.checkup >= 5) badge(st, m, "check5"); if (S.report >= 10) badge(st, m, "report10");
   if (k) milestones(st, m, k);
@@ -126,7 +127,7 @@ function milestones(st, m, k) {
 }
 function newToday(st) {
   var key = dayKey(), ok = GOALS.map(function (g, i) { return i; }).filter(function (i) { return !GOALS[i][3] || st.pets.length; });
-  st.today = { date: key, goals: shuffle(st, ok).slice(0, 5).map(function (i) { return { i: i, n: 0 }; }), quest: Math.floor(rnd(st) * QUESTS.length), step: 0, all: false };
+  st.today = { date: key, goals: shuffle(st, ok).slice(0, 5).map(function (i) { return { i: i, n: 0 }; }), quest: Math.floor(rnd(st) * QUESTS.length), step: 0, did: {}, all: false };
 }
 // A new real day: a gift, new goals and a new quest. Returns true when there is one.
 function newDay(st, m) {
