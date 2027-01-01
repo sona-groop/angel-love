@@ -5,7 +5,7 @@
 
 stdenv.mkDerivation {
   pname = "angel-love";
-  version = "1.4.0";
+  version = "1.4.1";
   src = lib.fileset.toSource { root = ./.; fileset = lib.fileset.unions [ ./www ./linux ./data ./tests ./scripts/unpack-voices.sh ]; };
   nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection nodejs flac ];
   buildInputs = [ gjs gtk3 at-spi2-core gsettings-desktop-schemas gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good ];

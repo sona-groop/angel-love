@@ -20,7 +20,7 @@ Play in a web browser, on an iPhone too: https://sona-groop.github.io/angel-love
 - Every child has a closet and a dresser full of clothes, a stocked nursery and a full toy box.
 - Children grow from newborn to nine years old, with milestones and birthdays. You can also turn growing off.
 - The daily report asks about your child's day, what you did, and how you felt. It is kept in the baby book.
-- Five daily goals, a daily quest and a daily gift.
+- Five easy daily goals, a daily quest and a daily gift. What you already did today counts for the quest too.
 
 ## The Game Room
 

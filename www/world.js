@@ -3,7 +3,7 @@
 // New things always go at the end of their list, so saved games keep working.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3).
 "use strict";
-var VERSION = "1.4.0", APP_NAME = "Angel Love";
+var VERSION = "1.4.1", APP_NAME = "Angel Love";
 function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); }
 
 // ---- Children: how they grow. Age is in weeks.
@@ -176,7 +176,7 @@ var QUESTIONS = [
 var PASS = 4, ASKED = 6;   // four right answers of six
 
 // ---- Daily goals: [event, how many, words]. Five are chosen every day.
-var GOALS = [["feed", 3, "Feed a child 3 times"], ["change", 3, "Change 3 diapers, or help with potty and teeth"], ["bath", 1, "Give a bath"], ["dress", 2, "Change clothes 2 times"], ["nap", 1, "Rock somebody to sleep"], ["toy", 3, "Play with 3 toys"], ["cuddle", 4, "Give 4 cuddles"], ["book", 1, "Read a book together"], ["song", 2, "Sing 2 songs"], ["out", 1, "Go out together"], ["buy", 1, "Buy something in the shopping center"], ["soothe", 1, "Find out why somebody is crying"], ["report", 1, "Do a daily report"], ["photo", 1, "Take a picture"], ["game", 2, "Play 2 little games by ear"], ["pet", 3, "Do 3 things with a pet", 1], ["trick", 1, "Practice a trick with a pet", 1], ["room", 1, "Play a game in the Game Room"]];
+var GOALS = [["feed", 1, "Feed a child"], ["change", 1, "Change a diaper, or help with potty and teeth"], ["bath", 1, "Give a bath"], ["dress", 1, "Change clothes"], ["nap", 1, "Rock somebody to sleep"], ["toy", 1, "Play with a toy"], ["cuddle", 2, "Give 2 cuddles"], ["book", 1, "Read a book together"], ["song", 1, "Sing a song"], ["out", 1, "Go out together"], ["buy", 1, "Buy something in the shopping center"], ["soothe", 1, "Find out why somebody is crying"], ["report", 1, "Do a daily report"], ["photo", 1, "Take a picture"], ["game", 1, "Play a little game by ear"], ["pet", 1, "Do something with a pet", 1], ["trick", 1, "Practice a trick with a pet", 1], ["room", 1, "Play a game in the Game Room"]];
 // ---- Daily quests. [title, who tells it, the start, [[event, what to do, what happens]...], the end]
 var QUESTS = [
   ["The Lost Teddy Bear", "gran", "Button the teddy bear is gone! We have to look everywhere he has been.", [["cuddle", "First, give a cuddle, because somebody is sad about it.", "That helps. Now, where was Button last?"], ["place:park", "Look in the park.", "There is a tiny paw print in the sandbox. He was here!"], ["bath", "Look in the bathroom, and give a bath.", "Under the towels there is one brown button."], ["nap", "Look in the bedroom, at nap time.", "There he is, behind the crib!"]], "Button is home again, with one loose button and a big smile."],
